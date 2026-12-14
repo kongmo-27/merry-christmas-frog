@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#073e35">
+<title>圣诞快乐蛙</title>
+<style>
+:root{--paper:#fff6db;--gold:#ffda60;--pine:#073e35;--sans:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--pine);margin:0;color:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+button{color:inherit;font:inherit;border:0;padding:0;background:none;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .16s,box-shadow .16s,transform .16s}
+button:focus-visible{outline:3px solid #ffbe39;outline-offset:4px}
+button:active{transform:scale(.96)}
+.ico{width:1.3em;height:1.3em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.page{min-height:100vh;min-height:100svh;position:relative;isolation:isolate;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 63% 49%,#0b5041 0%,#074337 48%,#053a33 100%)}
+#sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+#sky svg{width:100%;height:100%}
+.english{font:normal .555em/1.28 Script,cursive;color:var(--gold);display:inline-block;transform:rotate(-5deg);margin:0 0 .28em .06em;white-space:nowrap;position:relative}
+.confetti{position:absolute;width:.85em;right:-1.05em;top:.02em;transform:rotate(12deg)}
+.bigtype{font-size:var(--title);line-height:1}
+h1{margin:0 0 .32em -.045em;font:400 1em/1.2 Joy,sans-serif;white-space:nowrap;letter-spacing:-.025em;text-shadow:0 .03em #032e263b}
+h1 span{color:var(--gold);position:relative}
+.underline{position:absolute;left:0;bottom:-.08em;width:1.25em}
+.greeting{width:95%;font-size:clamp(18px,1.69vw,28px);line-height:1.7;letter-spacing:.075em;font-weight:400;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:#fff4d9}
+.love{display:inline-block;width:1.3em;vertical-align:-.22em;margin-left:.4em;transform:rotate(9deg)}
+.switch{display:flex;align-items:center;border:1px solid #faf4d742;border-radius:55px;padding:6px;gap:8px;background:#ffffff0c}
+.switch button{border-radius:100%;width:var(--btn);aspect-ratio:1;color:#fffae9}
+.switch .ico{width:55%;height:55%;stroke-width:1.7}
+.switch [aria-pressed=true]{color:#054437;background:var(--paper);box-shadow:0 2px 5px #00231d3d}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+@keyframes lift{0%{opacity:0;translate:0 12px}100%{opacity:1;translate:0 0}}
+@keyframes draw{0%{stroke-dashoffset:1.01}100%{stroke-dashoffset:0}}
+@keyframes shimmer{0%,100%{opacity:.32;scale:.65}52%{opacity:1;scale:1.24}}
+@keyframes heartbeat{0%,30%,100%{scale:1}10%{scale:1.18}18%{scale:1.02}23%{scale:1.11}}
+@keyframes hoverFlake{0%{translate:-3px -5px;rotate:-10deg}100%{translate:4px 6px;rotate:18deg}}
+@keyframes bulb{0%,100%{opacity:.28}22%{opacity:1}55%{opacity:.48}}
+@keyframes runner{0%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
+@keyframes bounce{0%{opacity:0;scale:.45}65%{opacity:1;scale:1.1}100%{opacity:1;scale:1}}
+@keyframes blinkStar{0%,100%{opacity:.38}50%{opacity:1}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 1px #ffcd3d55)}50%{filter:drop-shadow(0 0 9px #ffcb36ba)}}
+.animated .english,.animated h1,.animated .greeting{animation:lift .5s ease both}
+.animated h1{animation-delay:.08s}.animated .greeting{animation-delay:.24s}
+.animated .underline path{animation:draw .6s ease-out .36s both;stroke-dasharray:1.01 1.01}
+.animated .love,.animated .beating>path{animation:heartbeat 2.65s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.animated .confetti{animation:blinkStar 2s ease-in-out infinite}
+.animated #tracer{stroke-dasharray:.075 .925;animation:runner 5s linear infinite;stroke:#ffca35;filter:drop-shadow(0 0 4px #ffc037)}
+.animated .lamp{animation:bulb 2.4s ease-in-out var(--delay) infinite}
+.animated .lights{animation:appear .4s .9s both}
+.animated .glitter,.animated .float,.animated .shine{transform-box:fill-box;transform-origin:center}
+.animated .glitter{animation:shimmer 2.2s ease-in-out var(--delay,0s) infinite}
+.animated .float{animation:hoverFlake 2.7s ease-in-out var(--delay,0s) infinite alternate}
+.animated .shine{animation:glow 2.8s ease-in-out infinite}
+.animated .switch [aria-pressed=true] .ico{animation:bounce .38s ease-out both}
+body:not(.animated) #tracer{display:none}body:not(.animated) .lamp{opacity:.8}
+#snowfall{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+main{flex:1;width:min(86vw,1420px);margin:auto;display:grid;grid-template-columns:48% 52%;grid-template-rows:1fr auto;align-items:center;justify-content:center;padding:clamp(22px,5svh,70px) 0 max(4.6svh,env(safe-area-inset-bottom));row-gap:2.7svh}
+.intro{--title:min(7.3vw,120px,13.3vh);padding-left:4.5%;padding-bottom:1vh}
+.art{width:min(100%,75svh,790px);justify-self:center}
+#artwork{display:block;width:100%;aspect-ratio:1;overflow:visible;user-select:none;-webkit-user-select:none;touch-action:pinch-zoom}
+#message{display:inline-block}
+.controls{grid-column:1/-1;justify-self:center;display:flex;align-items:center;gap:15px;--btn:clamp(44px,3.6vw,56px)}
+#music{width:calc(var(--btn) + 12px);aspect-ratio:1;border:1px solid #faf4d742;background:#ffffff0c;border-radius:50%;font-size:18px}
+#music[aria-pressed=true] .audible,#music[aria-pressed=false] .muted{display:none}
+@media(hover:hover){.switch button:not([aria-pressed=true]):hover,#music:hover{background:#ffffff26}}
+@media(max-aspect-ratio:11/10),(max-width:710px) and (orientation:portrait){
+ main{width:100%;grid-template-columns:100%;grid-template-rows:auto auto auto;align-content:center;gap:clamp(16px,3.4svh,45px);padding:max(3svh,env(safe-area-inset-top)) 0 max(3svh,env(safe-area-inset-bottom))}
+ .intro{text-align:center;--title:min(14.6vw,8.55svh,96px);padding:0}.english{margin:0 0 .15em -.35em}h1{padding-left:.48em;margin-bottom:.24em}
+ .greeting{width:100%;font-size:clamp(15px,2.27svh,26px);line-height:1.45}.art{width:min(94vw,53.5svh,690px)}.controls{--btn:clamp(41px,5.4svh,58px);gap:12px}.switch{gap:6px;padding:5px}
+}
+@media(max-aspect-ratio:11/10) and (max-height:690px){
+ main{gap:2.3svh;padding:max(2svh,env(safe-area-inset-top)) 0 max(2svh,env(safe-area-inset-bottom))}
+ .art{width:min(94vw,51svh)}
+}
+@media(max-height:510px) and (min-aspect-ratio:11/10){main{padding:2.5svh 0;row-gap:0;width:94vw}.art{width:min(100%,74svh)}.controls{--btn:35px}.switch{padding:3px}.intro{--title:min(7.65vw,14svh)}.greeting{font-size:clamp(13px,2.1vw,18px)}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+#artwork.free{cursor:crosshair;touch-action:none}
+#artwork.free #preset,#artwork:not(.free) #drawing{display:none}
+#route{pointer-events:none;stroke-linejoin:round;stroke-linecap:round}
+.animated #preset{animation:appear .42s ease-out both}
+#artwork .frog,#artwork .frog *{cursor:grab;touch-action:none}
+#artwork.holding,#artwork.holding *{cursor:grabbing}
+@font-face{font-family:Joy;src:url(data:font/woff;base64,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) format("woff")}
+@font-face{font-family:Script;src:url(data:font/woff;base64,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) format("woff")}
+</style></head>
+<body>
+<div class="page">
+<div id="sky" aria-hidden="true"></div><canvas aria-hidden="true" id="snowfall"></canvas>
+<main>
+<section class="intro" aria-label="圣诞祝福">
+<div class="bigtype"><div class="english" lang="en">Merry Christmas<svg class="confetti" viewBox="0 0 50 52" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.4"><path d="M9 27l3-17m7 21L34 14M26 40l16-3"/></svg></div>
+<h1>圣诞快乐<span>蛙！<svg class="underline" viewBox="0 0 136 18" fill="none"><path pathLength="1" d="M4 14Q60 -2 130 6Q69 6 33 16" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.8"/></svg></span></h1></div>
+<p class="greeting" aria-live="polite"><span id="message"></span><svg class="love" viewBox="0 0 35 33"><path d="M17 30C-8 14 4 -5 17 9C28 -8 45 9 17 30Z" fill="#fa5546"/></svg></p>
+</section>
+<section class="art" aria-label="奶蛙图案"><svg id="artwork" viewBox="0 0 620 620" role="img" aria-label="奶蛙圣诞树"></svg></section>
+<div class="controls"><nav class="switch" aria-label="切换图案"></nav>
+<button id="music" aria-label="静音" aria-pressed="false" title="静音"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="muted" d="m16 10 5 5m0-5-5 5"/><path class="audible" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button>
+</div></main></div>
+<script>
+'use strict';
+const $ = (q) => document.querySelector(q),
+  gold = '#ffda50',
+  cream = '#fff4d4',
+  red = '#ff5145',
+  ink = '#20251c';
+const designs = [
+  ['圣诞树', '送你一整树的哈哈哈', 'M12 2 5.9 10h3L4 16.7h16L15.1 10h3L12 2Zm0 15v5'],
+  [
+    '爱心',
+    '把满满的喜欢都送给你',
+    'M12 21S2 14.7 2 8.6C2 2.7 9.3 1.5 12 6.7 14.7 1.5 22 2.7 22 8.6 22 14.7 12 21 12 21Z'
+  ],
+  [
+    '花环',
+    '愿快乐一圈又一圈地围着你',
+    'M14 4a8.4 8.4 0 1 1-4 0M15 8a5.2 5.2 0 1 1-6 0M12 4C5 -1 5 9 12 4 19 -1 19 9 12 4Zm0 0-2 4m2-4 2 4'
+  ],
+  ['星星', '愿你许的愿望都闪闪发光', 'm12 2 3.1 6.45 7 1-5.1 4.9 1.2 7L12 18l-6.2 3.35 1.2-7-5.1-4.9 7-1Z']
+];
+const at = (x, y, r, s, body) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${body}</g>`;
+const line = (d, c = cream, w = 3) =>
+  `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const fill = (d, c, b = 'none', w = 0) =>
+  `<path d="${d}" fill="${c}" stroke="${b}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const dot = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const oval = (x, y, rx, ry, c) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}"/>`;
+const flash = (x, y, s, c = gold, r = 0) =>
+  at(x, y, r, s, fill('M0 -13 Q1 -2 10 0 Q1 1 0 13 Q-1 2 -10 0 Q-1 -2 0 -13', c));
+const snow = (x, y, s, c, r = 0) =>
+  at(
+    x,
+    y,
+    r,
+    s,
+    [0, 60, 120].map((a) => at(0, 0, a, 1, line('M0 -14V14M-4 -10 0 -6 4 -10M-4 10 0 6 4 10', c, 1.6))).join('')
+  );
+const heart = (x, y, s, r = 0) => at(x, y, r, s, fill('M0 11 C-27 -6 -7 -17 0 -7 C7 -17 26 -5 0 11', red));
+const star = (x, y, s, r = -7) =>
+  at(
+    x,
+    y,
+    r,
+    s,
+    fill(
+      'M-3 -33Q0 -40 4 -32L12 -12L33 -10Q42 -9 35 -3L18 11L23 31Q24 38 17 34L0 23L-19 34Q-26 37 -24 29L-19 10L-35 -4Q-42 -11 -31 -11L-11 -12Z',
+      gold,
+      ink,
+      2.7
+    )
+  );
+const cap =
+  fill('M-26 -25 Q-4 -70 27 -49 L43 -29 Q19 -38 18 -18Z', red, ink, 2.6) +
+  fill('M-31 -21Q-9 -38 20 -27Q26 -25 23 -17Q22 -14 16 -16Q-7 -25 -24 -12Q-33 -8 -31 -21Z', cream, ink, 2.6) +
+  fill('M35 -29A8 8 0 1 0 51 -29A8 8 0 1 0 35 -29', cream, ink, 2.4);
+function head(n, hat = false) {
+  const lid = (d) => line(d, ink, 3.7),
+    gaze = (x, y, dx = 0, dy = 0, c = '#a2c958', r = 9.5) => dot(x, y, r, c) + dot(x + dx, y + dy, r * 0.5, ink),
+    eyes = gaze(-29, -5, -2, -0.3, '#a2c958', 7) + gaze(5, -7, -1),
+    happy = lid('M-33 -6Q-29 -14 -21 -9M-6 -9Q4 -18 15 -8'),
+    blush = oval(17, 5, 5.5, 2.6, '#ff9554'),
+    flat = lid('M-42 6L-22 6');
+  let base = fill(
+    'M-42 6C-38 -4 -37 -28 -9 -32C15 -36 33 -20 39 2C44 19 42 29 28 32C11 36 -13 34 -22 29C-33 23 -29 15 -42 9Q-44 8 -42 6Z',
+    '#ffda46',
+    ink,
+    3.1
+  );
+  const laugh =
+    fill('M-39 0Q-23 -4 7 2Q-9 33 -30 26Q-38 23 -36 17Q-31 12 -39 0Z', ink, ink, 2) +
+    fill('M-36 1Q-15 0 3 3Q0 10 -6 7L-8 5Q-11 10 -16 6L-18 4Q-23 9 -27 5L-28 3Q-32 6 -36 1Z', '#fffced') +
+    fill('M-34 22Q-27 11 -12 18Q-24 30 -34 22Z', '#fa6a5a');
+  let face = '';
+  switch (n) {
+    case 9:
+      face =
+        happy +
+        fill('M-40 5Q-23 10 3 2Q-10 27 -29 18Z', ink, ink, 2.6) +
+        fill('M-25 10Q-18 11 -12 9Q-11 25 -18 24Q-25 24 -25 10Z', '#ff7661', ink, 1.8) +
+        blush;
+      break;
+    case 0:
+    case 5:
+      base = fill(
+        'M-42 -2C-38 -23 -20 -35 -1 -33Q26 -34 37 -4Q55 35 19 36Q-10 38 -30 31Q-45 26 -39 15Q-36 8 -42 3Z',
+        '#ffda46',
+        ink,
+        3.2
+      );
+      face = at(0, 0, 0, 1, happy) + laugh;
+      if (n === 5) face += fill('M16 -6Q31 8 20 10Q12 11 16 -6Z', '#83d9ec', ink, 1.9);
+      break;
+    case 1:
+      face = eyes + flat;
+      break;
+    case 2:
+      face = happy + lid('M-40 6Q-27 10 -12 5') + blush + line('M-11 2q7 3 3 10', ink, 2.5);
+      break;
+    case 3:
+      face = gaze(-26, -7, 1, -5, cream, 8) + gaze(6, -6, 3, -5, cream, 10) + lid('M-40 8Q-30 6 -18 9');
+      break;
+    case 4:
+      face = eyes + oval(-26, 12, 6.2, 8.4, ink) + blush;
+      break;
+    case 6:
+      face =
+        lid('M-34 -6Q-28 -1 -22 -7M-4 -7Q7 1 16 -5') +
+        oval(-20, 12, 9, 11.5, ink) +
+        oval(-19, 19, 5.5, 3, '#f78069');
+      break;
+    case 7:
+      face =
+        fill('M-34 -6h17Q-23 9 -34 -6M-3 -6H18Q10 13 -3 -6', '#a1bf42') +
+        dot(-23, -4, 3.7, ink) +
+        dot(12, -4, 4.4, ink) +
+        lid('M-34 -6H-17M-4 -6H19M-40 10Q-19 16 -6 5');
+      break;
+    case 8:
+      face = gaze(-26, -5, -2) + lid('M-4 -6Q5 -14 13 -4M-41 6Q-27 13 -15 6') + blush;
+  }
+  return base + face + (hat ? at(0, -3, 0, 1, cap) : '');
+}
+function ribbon(x, y, s) {
+  return at(
+    x,
+    y,
+    -6,
+    s,
+    fill('M-5 0L-29 41L-15 36L-8 44L3 4L13 42L21 31L35 36L8 -4Z', red, ink, 2.6) +
+      fill('M0 -5Q-54 -44 -46 -2Q-48 31 -4 7L6 8Q52 27 45 -10Q46 -38 0 -5Z', red, ink, 2.8) +
+      line('M-22 -6L-5 0M23 -7L5 1', ink, 2.5) +
+      fill('M-9 -6Q-1 -12 8 -7L9 8Q-1 13 -9 8Z', red, ink, 2.8)
+  );
+}
+function drawSky() {
+  const W = innerWidth,
+    H = Math.max(innerHeight, $('.page').clientHeight);
+  let seed = 84;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  let out = '';
+  for (let j = 0; j < (W * H) / 10500; j++) {
+    let x = rnd() * W,
+      y = rnd() * H;
+    let inside =
+      W > 710 && W / H > 1.1
+        ? x > W * 0.055 && x < W * 0.95 && y > H * 0.17 && y < H * 0.84
+        : x > W * 0.08 && x < W * 0.92 && y > H * 0.09;
+    out += `<g opacity="${inside ? 0.13 : 0.2 + rnd() * 0.45}">${dot(x, y, 0.75 + rnd() * 1.25, cream)}</g>`;
+  }
+  const desktop = matchMedia('(min-width:711px) and (min-aspect-ratio:11/10)').matches;
+  const accents = desktop
+    ? [
+        [0.043, 0.29, 0.73],
+        [0.09, 0.815, 0.83],
+        [0.32, 0.135, 0.65],
+        [0.469, 0.665, 0.87],
+        [0.402, 0.883, 0.83],
+        [0.63, 0.938, 0.58],
+        [0.966, 0.558, 0.71],
+        [0.93, 0.85, 0.87],
+        [0.175, 0.174, 0.42],
+        [0.033, 0.631, 0.47]
+      ]
+    : [
+        [0.06, 0.16, 0.59],
+        [0.91, 0.258, 0.68],
+        [0.082, 0.35, 0.43],
+        [0.905, 0.82, 0.5],
+        [0.062, 0.857, 0.6]
+      ];
+  out += accents
+    .map(([x, y, s], j) => (j % 2 ? flash(x * W, y * H, s, gold, 4) : snow(x * W, y * H, s, cream, -12)))
+    .join('');
+  $('#sky').innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><g opacity=".8">${out}</g></svg>`;
+}
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+const snowCanvas = $('#snowfall'),
+  pen = snowCanvas.getContext('2d');
+let moving,
+  lastTime = 0,
+  flakes = [],
+  snowSize = [0, 0];
+function sizeSnow() {
+  const w = snowCanvas.clientWidth,
+    h = snowCanvas.clientHeight,
+    d = Math.min(devicePixelRatio || 1, 2);
+  if (snowSize[0] === w && snowSize[1] === h) return;
+  snowSize = [w, h];
+  snowCanvas.width = Math.ceil(w * d);
+  snowCanvas.height = Math.ceil(h * d);
+  pen.setTransform(d, 0, 0, d, 0, 0);
+  flakes = Array.from({ length: Math.min(110, Math.max(32, Math.round((w * h) / 12000))) }, (_, n) => {
+    const depth = Math.random();
+    return {
+      x: Math.random() * w,
+      y: Math.random() * h,
+      phase: Math.random() * 6.28,
+      velocity: 18 + 42 * depth,
+      alpha: 0.28 + 0.55 * depth,
+      radius: n % 11 ? 1 + 1.5 * depth : 4 + 3 * depth,
+      crystal: n % 11 === 0
+    };
+  });
+}
+function snowfall(time) {
+  const elapsed = lastTime ? Math.min(0.05, (time - lastTime) * 0.001) : 0;
+  if (lastTime && elapsed < 0.029) return;
+  lastTime = time;
+  const [w, h] = snowSize;
+  pen.clearRect(0, 0, w, h);
+  pen.strokeStyle = pen.fillStyle = cream;
+  pen.lineWidth = 1.2;
+  pen.lineCap = 'round';
+  for (const f of flakes) {
+    f.y += f.velocity * elapsed;
+    f.phase += elapsed * 0.84;
+    if (f.y > h + 10) {
+      f.y = -10;
+      f.x = Math.random() * w;
+    }
+    const x = f.x + Math.sin(f.phase) * 17 + Math.sin(f.phase * 0.64) * 11;
+    pen.globalAlpha = f.alpha * (0.83 + 0.17 * Math.sin(f.phase * 1.8));
+    pen.beginPath();
+    if (f.crystal) {
+      for (let k = 0; k < 3; k++) {
+        const a = f.phase * 0.6 + (k * Math.PI) / 3,
+          dx = f.radius * Math.cos(a),
+          dy = f.radius * Math.sin(a);
+        pen.moveTo(x - dx, f.y - dy);
+        pen.lineTo(x + dx, f.y + dy);
+      }
+      pen.stroke();
+    } else {
+      pen.arc(x, f.y, f.radius, 0, Math.PI * 2);
+      pen.fill();
+    }
+  }
+}
+// Preserve each face and orientation while moving clockwise around the shapes.
+const expressions = [0, 2, 5, 9, 8, 4, 7, 6, 3, 1];
+function frog(n) {
+  const id = expressions[n],
+    direction = [2, 4, 5, 8, 9].includes(id) ? -1 : 1;
+  return '<g data-expression="' + id + '" transform="scale(' + direction + ' 1)">' + head(id, id === 0) + '</g>';
+}
+const TAU = Math.PI * 2;
+const tree = [
+  [310, 154, -9],
+  [381, 253, 11],
+  [446, 364, -8],
+  [520, 473, -6],
+  [380, 496, 8],
+  [310, 377, -8],
+  [240, 496, 5],
+  [100, 473, -12],
+  [174, 364, 7],
+  [239, 253, -10]
+];
+const heartLayout = [
+  [310, 178, 6],
+  [438, 109, 12],
+  [535, 210, 9],
+  [506, 338, 10],
+  [414, 444, -7],
+  [310, 540, 6],
+  [206, 444, 8],
+  [114, 338, -7],
+  [85, 210, -12],
+  [182, 109, -9]
+];
+const radial = (y, outer, inner) =>
+  tree.map((_, n) => {
+    const a = (TAU * n) / 10,
+      r = n % 2 ? inner : outer;
+    return [310 + r * Math.sin(a), y - r * Math.cos(a), 14 * Math.sin(a)];
+  });
+const layouts = [tree, heartLayout, radial(306, 219, 219), radial(330, 266, 153)];
+// Each outline has ten corresponding cubic spans. Extra corners in the tree
+// occupy the same path intervals as the smooth edges in the other three shapes.
+const treePath = [
+  [310, 68],
+  [381, 236],
+  [438, 357],
+  [520, 495],
+  [380, 521],
+  [310, 524],
+  [240, 521],
+  [100, 495],
+  [182, 357],
+  [239, 236]
+];
+const treeCorners = [
+  [
+    [366, 158],
+    [438, 230]
+  ],
+  [
+    [450, 315],
+    [512, 353]
+  ],
+  [
+    [500, 425],
+    [582, 478]
+  ],
+  null,
+  null,
+  null,
+  null,
+  [
+    [38, 478],
+    [120, 425]
+  ],
+  [
+    [108, 353],
+    [170, 315]
+  ],
+  [
+    [182, 230],
+    [254, 158]
+  ]
+];
+const mix = (a, b, t) => a + (b - a) * t;
+const point = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t)];
+function cubic(pts, t) {
+  let p = pts;
+  while (p.length > 1) p = p.slice(1).map((v, i) => point(p[i], v, t));
+  return p[0];
+}
+function spans(i) {
+  const anchors = i === 0 ? treePath : layouts[i];
+  return anchors.map((p, k) => {
+    const q = anchors[(k + 1) % 10],
+      before = anchors[(k + 9) % 10],
+      after = anchors[(k + 2) % 10];
+    if (i === 0 && treeCorners[k]) return [p, ...treeCorners[k], q].map((v) => v.slice(0, 2));
+    if (i === 0 || i === 3) return [0, 1 / 3, 2 / 3, 1].map((t) => point(p, q, t));
+    const gain = i === 1 ? 0.185 : 0.171;
+    let c1 = [p[0] + (q[0] - before[0]) * gain, p[1] + (q[1] - before[1]) * gain],
+      c2 = [q[0] - (after[0] - p[0]) * gain, q[1] - (after[1] - p[1]) * gain];
+    if (i === 1) {
+      if (k === 0) c1 = [350, 132];
+      if (k === 9) c2 = [270, 132];
+      if (k === 4) c2 = [349, 507];
+      if (k === 5) c1 = [271, 507];
+    }
+    return [p.slice(0, 2), c1, c2, q.slice(0, 2)];
+  });
+}
+// Resample each cubic at fixed parameters. A lamp uses the very same point as its wire.
+function sample(i) {
+  return spans(i).flatMap((controls, k) =>
+    Array.from({ length: 24 }, (_, j) => {
+      const t = j / 24;
+      if (i === 0 && treeCorners[k]) {
+        const [a, b, c, d] = controls;
+        const returning = k >= 7,
+          turn = returning ? 1 / 3 : 2 / 3;
+        if (t < turn) return returning ? point(a, b, t / turn) : cubic([a, b, c], t / turn);
+        return returning ? cubic([b, c, d], (t - turn) / (1 - turn)) : point(c, d, (t - turn) / (1 - turn));
+      }
+      return cubic(controls, t);
+    })
+  );
+}
+const wires = layouts.map((_, i) => sample(i));
+const accents = [
+  star(310, 46, 0.9) +
+    line('M256 45l-16 -5M266 24l-11 -12M359 44l16 -6M351 23l11 -14', gold, 4) +
+    ribbon(310, 535, 0.83) +
+    heart(310, 226, 0.92, -8) +
+    heart(242, 332, 0.8, -14) +
+    heart(378, 337, 0.8, 14) +
+    flash(173, 444, 1.2) +
+    flash(310, 452, 1) +
+    flash(446, 446, 1.24),
+  heart(310, 320, 4.45, -9) +
+    flash(219, 283, 1.4) +
+    flash(391, 365, 1.55) +
+    flash(357, 242, 0.84) +
+    line('M230 341l-20 9M385 294l19 -11M309 398v14', gold, 4),
+  ribbon(310, 245, 1.12) +
+    line('M310 266V334M259 277V326M360 276V321', cream, 2.7) +
+    star(310, 370, 0.87) +
+    flash(259, 339, 1.25) +
+    flash(360, 337, 1.33),
+  star(310, 330, 1.42) + flash(246, 284, 1.01) + flash(380, 372, 1.19) + flash(244, 372, 1.05)
+];
+const weights = [1, 0, 0, 0];
+let selected = 0,
+  raf = 0,
+  from = weights.slice(),
+  start = 0;
+const stage = $('#artwork');
+const svgPath = (id, c, w) =>
+  `<path id="${id}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>`;
+const lampSlots = Array.from({ length: 30 }, (_, n) => 4 + 8 * n);
+stage.innerHTML = `<g id="sugar">${[
+  [89, 116],
+  [510, 100],
+  [46, 346],
+  [555, 531],
+  [95, 540],
+  [571, 160]
+]
+  .map(([x, y], i) =>
+    at(
+      x,
+      y,
+      0,
+      1,
+      `<g class="float" style="--delay:${-0.5 * i}s">${snow(0, 0, i % 2 ? 0.89 : 1.02, i % 3 ? cream : gold, 17)}</g>`
+    )
+  )
+  .join('')}${[
+  [180, 49],
+  [447, 69],
+  [585, 410],
+  [417, 572],
+  [46, 210],
+  [222, 571],
+  [38, 535],
+  [539, 291],
+  [128, 164],
+  [585, 210]
+]
+  .map(([x, y], i) =>
+    at(
+      x,
+      y,
+      0,
+      1,
+      `<g class="glitter" style="--delay:${-0.39 * i}s">${i % 2 ? dot(0, 0, 3.4, cream) : flash(0, 0, 0.76)}</g>`
+    )
+  )
+  .join('')}</g>
+ <g id="preset">
+ ${svgPath('outline', cream, 4.6)}${svgPath('branch', cream, 3.6)}${svgPath('trunk', cream, 4)}
+ <g class="lights">${svgPath('tracer', gold, 5.5)}${lampSlots
+   .map((_, n) => {
+     const color = [gold, '#ff6255', cream][n % 3];
+     return `<g class="holder"><g class="lamp" style="--delay:${-4.8 + n * 0.16}s"><circle r="11" opacity=".17" fill="${color}"/>${dot(0, 0, 5.9, color)}${dot(-1, -1, 1.9, '#fffad7')}</g></g>`;
+   })
+   .join('')}</g>
+ ${accents.map((s, i) => `<g class="trim" opacity="${+!i}">${s}</g>`).join('')}
+ </g>
+ <g id="drawing">
+  <rect width="620" height="620" fill="transparent" pointer-events="all"/>
+  <g id="route" fill="none"><path stroke="${cream}" stroke-width="4.6"/>
+   <path stroke="${gold}" stroke-width="5.6" stroke-dasharray="5 33"/></g>
+ </g>
+ ${tree.map((_, n) => `<g class="frog">${frog(n)}</g>`).join('')}`;
+const heads = [...stage.querySelectorAll('.frog')],
+  bulbs = [...stage.querySelectorAll('.holder')],
+  deco = [...stage.querySelectorAll('.trim')];
+const outline = $('#outline'),
+  tracer = $('#tracer'),
+  branches = $('#branch'),
+  trunk = $('#trunk');
+for (const g of deco) {
+  for (const child of g.querySelectorAll(':scope > g > path:first-child')) {
+    if (child.getAttribute('fill') === gold)
+      child.classList.add(child.getAttribute('stroke') === ink ? 'shine' : 'glitter');
+    if (child.getAttribute('fill') === red && child.parentElement.children.length === 1)
+      child.parentElement.classList.add('beating');
+  }
+}
+const routeInk = $('#route');
+let free = false,
+  bodies = [],
+  stroke = null,
+  route = null,
+  reunion = null;
+let lastTap = null;
+// Pointer events handle the drawing. Keep a quick flick from suppressing
+// the next tap on a mode button as part of a native scrolling gesture.
+stage.addEventListener(
+  'touchstart',
+  (e) => {
+    if (free && e.cancelable) e.preventDefault();
+  },
+  { passive: false }
+);
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+function readPose(el) {
+  const { a, b, e: x, f: y } = el.transform.baseVal.consolidate().matrix;
+  return { x, y, scale: Math.hypot(a, b), angle: (Math.atan2(b, a) * 180) / Math.PI };
+}
+function setPose(el, x, y, angle, scale) {
+  el.setAttribute('transform', `translate(${pt(x, y)}) rotate(${angle.toFixed(2)}) scale(${scale.toFixed(4)})`);
+}
+function enterFree() {
+  free = true;
+  raf = 0;
+  reunion = null;
+  resetOffsets();
+  stage.classList.add('free');
+  stage.setAttribute('aria-label', '无线模式，拖动头像碰撞，在空白处画一条路线，双击清除路线');
+  $('#message').textContent = '祝你自由自在，开开心心';
+  for (const b of $('.switch').children) b.setAttribute('aria-pressed', 'false');
+  bodies = heads.map((el, i) => {
+    const a = Math.random() * TAU,
+      speed = 390 + Math.random() * 440;
+    return {
+      i,
+      ...readPose(el),
+      vx: Math.cos(a) * speed,
+      vy: Math.sin(a) * speed,
+      spin: 0,
+      rest: Math.random() * 22 - 11
+    };
+  });
+  if (!moving) for (let i = 0; i < 110; i++) stepFree(1 / 120);
+  paintFree();
+}
+function leaveFree() {
+  clearRoute();
+  free = false;
+  stage.classList.remove('free');
+  reunion = moving ? { bodies, t: 0 } : null;
+  bodies = [];
+}
+function limitSpeed(b, limit) {
+  const v = Math.hypot(b.vx, b.vy);
+  if (v > limit) {
+    b.vx *= limit / v;
+    b.vy *= limit / v;
+  }
+}
+function confine(b) {
+  const r = 47 * b.scale,
+    top = (b.i === 0 ? 65 : 40) * b.scale,
+    bottom = 620 - 40 * b.scale;
+  if (b.x < r || b.x > 620 - r) {
+    b.vx = (b.x < r ? 1 : -1) * Math.abs(b.vx) * 0.84;
+    b.x = clamp(b.x, r, 620 - r);
+  }
+  if (b.y < top || b.y > bottom) {
+    b.vy = (b.y < top ? 1 : -1) * Math.abs(b.vy) * 0.84;
+    b.y = clamp(b.y, top, bottom);
+  }
+}
+// A grabbed face acts like a moving wall. Resolve overlap before exchanging
+// normal velocity so a pile of faces can separate even when held still.
+function solveContacts() {
+  const held = grab?.index;
+  for (let pass = 0; pass < 4; pass++) {
+    for (let i = 0; i < bodies.length; i++) {
+      const a = bodies[i];
+      for (let j = i + 1; j < bodies.length; j++) {
+        const b = bodies[j],
+          dx = b.x - a.x,
+          dy = b.y - a.y,
+          d = Math.hypot(dx, dy);
+        const nx = d ? dx / d : 1,
+          ny = d ? dy / d : 0;
+        const min = (a.scale + b.scale) * (48 - 9 * ny * ny) + (i === 0 && ny < 0 ? 12 * a.scale : 0);
+        if (d >= min) continue;
+        const wa = held === i ? 0 : held === j ? 1 : 0.5,
+          wb = 1 - wa;
+        const push = min - d;
+        a.x -= nx * push * wa;
+        a.y -= ny * push * wa;
+        b.x += nx * push * wb;
+        b.y += ny * push * wb;
+        const approach = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
+        if (approach <= 0) continue;
+        const impulse = approach * (route ? 1.22 : 1.86);
+        a.vx -= nx * impulse * wa;
+        a.vy -= ny * impulse * wa;
+        b.vx += nx * impulse * wb;
+        b.vy += ny * impulse * wb;
+        a.spin = clamp(a.spin - ny * impulse * 0.22 * wa, -175, 175);
+        b.spin = clamp(b.spin + ny * impulse * 0.22 * wb, -175, 175);
+        limitSpeed(a, 1050);
+        limitSpeed(b, 1050);
+      }
+    }
+    for (const b of bodies) confine(b);
+  }
+}
+function pullFree(p, e) {
+  const b = bodies[grab.index],
+    x = b.x,
+    y = b.y;
+  const dx = clamp(p.x - grab.px, 47 * b.scale, 620 - 47 * b.scale) - x;
+  const dy = clamp(p.y - grab.py, (b.i === 0 ? 65 : 40) * b.scale, 620 - 40 * b.scale) - y;
+  const dt = clamp((e.timeStamp - grab.last) / 1000, 0.008, 0.08);
+  grab.last = e.timeStamp;
+  b.vx = mix(b.vx, dx / dt, 0.65);
+  b.vy = mix(b.vy, dy / dt, 0.65);
+  limitSpeed(b, 950);
+  // Sweep the whole drag segment, including fast flicks between two events.
+  const steps = Math.ceil(Math.hypot(dx, dy) / Math.max(6, 18 * b.scale));
+  for (let n = 1; n <= steps; n++) {
+    b.x = x + (dx * n) / steps;
+    b.y = y + (dy * n) / steps;
+    solveContacts();
+  }
+  paintFree();
+}
+function stepFree(dt) {
+  const count = Math.max(1, Math.ceil(dt * 120)),
+    h = dt / count;
+  for (let n = 0; n < count; n++) {
+    if (route) route.time += h;
+    for (const b of bodies) {
+      const held = grab?.index === b.i;
+      b.scale = mix(b.scale, route ? route.scale : 1.06, 1 - Math.exp(-h * 9));
+      if (held) {
+        b.vx *= Math.exp(-h * 16);
+        b.vy *= Math.exp(-h * 16);
+      } else {
+        if (route) {
+          const [x, y] = routeTarget(b.slot);
+          b.vx += h * (150 * (x - b.x) - 23 * b.vx);
+          b.vy += h * (150 * (y - b.y) - 23 * b.vy);
+          limitSpeed(b, 940);
+        } else {
+          const speed = Math.hypot(b.vx, b.vy);
+          const drag = speed > 32 ? Math.max(32 / speed, Math.exp(-h * 1.85)) : 1;
+          b.vx *= drag;
+          b.vy *= drag;
+        }
+        b.x += h * b.vx;
+        b.y += h * b.vy;
+      }
+      const angle = b.rest + Math.sin(clock * 1.9 + b.i) * 4 + Math.tanh(b.vx / 330) * 11;
+      b.spin += h * ((angle - b.angle) * 95 - 13 * b.spin);
+      b.angle += h * b.spin;
+    }
+    solveContacts();
+  }
+}
+function paintFree() {
+  for (const b of bodies) setPose(heads[b.i], b.x, b.y, b.angle, b.scale);
+  if (route)
+    routeInk.lastElementChild.setAttribute('stroke-dashoffset', (-route.time * route.speed * 0.52).toFixed(2));
+}
+function clearRoute() {
+  route = null;
+  lastTap = null;
+  for (const path of routeInk.children) path.removeAttribute('d');
+}
+function tapStart(e) {
+  return { x: e.clientX, y: e.clientY, time: e.timeStamp, type: e.pointerType };
+}
+function withinTap(start, e) {
+  return Math.hypot(e.clientX - start.x, e.clientY - start.y) <= (start.type === 'touch' ? 9 : 4);
+}
+function checkDoubleTap(start, e) {
+  if (!route || !start || e?.type !== 'pointerup' || !withinTap(start, e) || e.timeStamp - start.time > 300) {
+    lastTap = null;
+    return;
+  }
+  const prev = lastTap;
+  lastTap = tapStart(e);
+  if (
+    !prev ||
+    prev.type !== start.type ||
+    e.timeStamp - prev.time > 350 ||
+    Math.hypot(e.clientX - prev.x, e.clientY - prev.y) > (start.type === 'touch' ? 26 : 12)
+  )
+    return;
+  clearRoute();
+  // Separate the faces gently even if the line was at a turning point.
+  for (const b of bodies) {
+    const a = b.i * 2.4 + clock;
+    b.vx = Math.cos(a) * 180;
+    b.vy = Math.sin(a) * 180;
+    if (!moving) b.scale = 1.06;
+  }
+  if (!moving) {
+    solveContacts();
+    paintFree();
+  }
+}
+function extendStroke(e) {
+  if (!stroke.active && route && withinTap(stroke.tap, e)) return;
+  const p = locationInArt(e),
+    points = stroke.points,
+    last = points.at(-1);
+  const next = [clamp(p.x, 0, 620), clamp(p.y, 0, 620)];
+  if (Math.hypot(next[0] - last[0], next[1] - last[1]) < (stroke.active ? 3 : 6)) return;
+  if (!stroke.active) {
+    clearRoute();
+    stroke.active = true;
+  }
+  points.push(next);
+  if (points.length > 2000) stroke.points = points.filter((_, i) => i % 2 === 0);
+  drawStroke(stroke.points, false);
+}
+function drawStroke(points, closed) {
+  let d = 'M' + pt(...points[0]);
+  for (let i = 1; i < points.length - 1; i++) {
+    d += 'Q' + pt(...points[i]) + ' ' + pt(...point(points[i], points[i + 1], 0.5));
+  }
+  d += 'L' + pt(...points.at(-1)) + (closed ? 'Z' : '');
+  for (const path of routeInk.children) path.setAttribute('d', d);
+}
+function cancelStroke() {
+  if (!stroke) return;
+  const { id, active } = stroke;
+  stroke = null;
+  if (stage.hasPointerCapture(id)) stage.releasePointerCapture(id);
+  if (active) clearRoute();
+}
+function finishStroke(e) {
+  extendStroke(e);
+  if (!stroke.active) {
+    checkDoubleTap(stroke.tap, e);
+    cancelStroke();
+    return;
+  }
+  const points = stroke.points,
+    first = points[0],
+    last = points.at(-1);
+  stroke = null;
+  const path = routeInk.firstElementChild;
+  const closed = path.getTotalLength() > 170 && Math.hypot(first[0] - last[0], first[1] - last[1]) < 38;
+  drawStroke(points, closed);
+  // Sample once by distance. Pointer event frequency never affects travel speed.
+  const length = path.getTotalLength(),
+    n = clamp(Math.ceil(length / 3), 2, 1800);
+  const samples = Array.from({ length: n + 1 }, (_, i) => {
+    const p = path.getPointAtLength((length * i) / n);
+    return [p.x, p.y];
+  });
+  const spacing = closed ? length / bodies.length : Math.min(114, (length * 0.76) / (bodies.length - 1));
+  // One SVG coordinate system for mouse and touch. Longer strokes get faster
+  // without making a long scribble race through its corners.
+  const speed = Math.min(152, length * 0.075);
+  route = { closed, samples, length, spacing, speed, time: 0, scale: clamp(spacing / 105, 0.28, 1.04) };
+  // Match nearby faces to the route first to avoid a rush through its center.
+  const available = new Set(bodies);
+  for (let slot = 0; slot < bodies.length; slot++) {
+    const [x, y] = routeTarget(slot);
+    let nearest,
+      distance = Infinity;
+    for (const b of available) {
+      const d = Math.hypot(b.x - x, b.y - y);
+      if (d < distance) {
+        distance = d;
+        nearest = b;
+      }
+    }
+    nearest.slot = slot;
+    available.delete(nearest);
+    nearest.vx = nearest.vy = 0;
+    if (!moving) {
+      nearest.x = x;
+      nearest.y = y;
+      nearest.scale = route.scale;
+    }
+  }
+  if (!moving) {
+    solveContacts();
+    paintFree();
+  }
+}
+function routeTarget(slot) {
+  const { time, closed, length, samples, spacing, speed } = route;
+  const travel = length - spacing * (bodies.length - 1);
+  const distance = closed
+    ? (slot * spacing + time * speed) % length
+    : slot * spacing + (travel * (1 - Math.cos((time * 2 * speed) / travel))) / 2;
+  const t = clamp(distance / length, 0, 1) * (samples.length - 1),
+    i = Math.min(samples.length - 2, Math.floor(t));
+  return point(samples[i], samples[i + 1], t - i);
+}
+
+// Slow traversal along the rendered contour. Use distances within each span so
+// curves have a steady pace and every turn falls at an exact layout anchor.
+const tracks = wires.map((pts) =>
+  tree.map((_, j) => {
+    const part = Array.from({ length: 25 }, (_, k) => pts[(j * 24 + k) % pts.length]);
+    const dist = [0];
+    for (let k = 1; k < 25; k++)
+      dist.push(dist[k - 1] + Math.hypot(part[k][0] - part[k - 1][0], part[k][1] - part[k - 1][1]));
+    return (t) => {
+      const length = t * dist[24];
+      let i = 1;
+      while (i < 24 && dist[i] < length) i++;
+      return point(part[i - 1], part[i], (length - dist[i - 1]) / (dist[i] - dist[i - 1]));
+    };
+  })
+);
+const mod10 = (n) => ((n % 10) + 10) % 10;
+const garlands = [
+  [232, 8, 7],
+  [224, 16, 66],
+  [200, 40, 46]
+];
+function rowPoint(pts, row, u, spread = 1) {
+  const [a, b, h] = garlands[row],
+    p = pts[a],
+    q = pts[b];
+  const [x, y] = point(p, q, 0.5 + spread * (u - 0.5));
+  return [x, y + 2 * h * spread * u * (1 - u)];
+}
+let clock = 0,
+  phase = 0,
+  slot = 0,
+  entry = 0,
+  previous = 0,
+  loopFrame = 0;
+function treePose(i) {
+  const row = [0, 1, 2, 3, 3, 2, 3, 3, 2, 1][i];
+  const x0 = tree[i][0];
+  const wave = Math.sin(clock * (0.66 + row * 0.057) + [0, 2.8, 0.6, 3.6][row] + 0.0018 * (x0 - 310));
+  let x = x0 + wave * [18, 26, 22, 21][row],
+    y;
+  if (row === 3) {
+    // Keep the bottom faces sitting just above the lower cord and ribbon.
+    const path = wires[0];
+    let k = 72;
+    while (k < 168 && path[k][0] > x) k++;
+    const a = path[k - 1],
+      b = path[k];
+    y = mix(a[1], b[1], (x - a[0]) / (b[0] - a[0])) - 17;
+  } else {
+    const [a, b] = garlands[row],
+      lo = wires[0][a][0],
+      hi = wires[0][b][0];
+    y = rowPoint(wires[0], row, (x - lo) / (hi - lo))[1];
+  }
+  return [x, y, tree[i][2] + wave * 5];
+}
+function poses() {
+  const offset = Math.floor(phase),
+    f = phase - offset;
+  const frames = layouts.map((layout, m) =>
+    !weights[m]
+      ? null
+      : tree.map((_, i) => {
+          if (m === 0) return treePose(mod10(i + slot));
+          const j = mod10(i + offset),
+            k = (j + 1) % 10;
+          const u = f - ((m === 3 ? 0.48 : m === 1 ? 0.18 : 0) * Math.sin(f * TAU)) / TAU;
+          const [x, y] = tracks[m][j](u);
+          return [
+            x,
+            y,
+            mix(layout[j][2], layout[k][2], u * u * (3 - 2 * u)) + 3 * Math.sin(clock * 1.32 + i * 0.8)
+          ];
+        })
+  );
+  return tree.map((_, i) =>
+    [0, 1, 2].map((k) => weights.reduce((v, w, m) => (w ? v + w * frames[m][i][k] : v), 0))
+  );
+}
+// Only a press on a painted face can grab a cord. Pointer capture keeps the
+// same face under control when the pointer leaves the SVG or crosses a light.
+let grab = null,
+  dirty = true,
+  anchors = [];
+const offsets = heads.map(() => ({ dx: 0, dy: 0, vx: 0, vy: 0, cordX: 0, cordY: 0 }));
+function locationInArt(e) {
+  return new DOMPoint(e.clientX, e.clientY).matrixTransform(stage.getScreenCTM().inverse());
+}
+function onGrab(e) {
+  if (grab || stroke || !e.isPrimary || e.button !== 0) return;
+  const face = e.target.closest('.frog'),
+    index = heads.indexOf(face);
+  if (!face && !free) return;
+  stage.setPointerCapture(e.pointerId);
+  e.preventDefault();
+  const p = locationInArt(e);
+  if (!face) {
+    stroke = { id: e.pointerId, points: [[p.x, p.y]], active: false, tap: tapStart(e) };
+    return;
+  }
+  const active = free ? bodies[index] : offsets[index];
+  active.vx = active.vy = 0;
+  const { x, y } = readPose(face);
+  grab = {
+    id: e.pointerId,
+    index,
+    x,
+    y,
+    px: p.x - x,
+    py: p.y - y,
+    last: e.timeStamp,
+    tap: free && route ? tapStart(e) : null
+  };
+  stage.append(face);
+  stage.classList.add('holding');
+}
+function onPull(e) {
+  if (stroke?.id === e.pointerId) {
+    if (e.buttons & 1) extendStroke(e);
+    else cancelStroke();
+    return;
+  }
+  if (!grab || grab.id !== e.pointerId) return;
+  if (!(e.buttons & 1)) {
+    releaseGrab(e);
+    return;
+  }
+  const p = locationInArt(e);
+  if (free) {
+    if (grab.tap && !withinTap(grab.tap, e)) grab.tap = null;
+    pullFree(p, e);
+    return;
+  }
+  grab.x = clamp(p.x - grab.px, 44, 576);
+  grab.y = clamp(p.y - grab.py, grab.index === 0 ? 65 : 40, 580);
+  paint();
+}
+function releaseGrab(e) {
+  if (stroke && (!e || stroke.id === e.pointerId)) {
+    if (e?.type === 'pointerup') finishStroke(e);
+    else {
+      lastTap = null;
+      cancelStroke();
+    }
+    return;
+  }
+  if (!grab || (e && e.pointerId !== grab.id)) return;
+  const { id, tap } = grab;
+  grab = null;
+  if (free) checkDoubleTap(tap, e);
+  if (stage.hasPointerCapture(id)) stage.releasePointerCapture(id);
+  stage.classList.remove('holding');
+  if (!moving && !free) {
+    resetOffsets();
+    paint();
+  }
+}
+function resetOffset(o) {
+  o.dx = o.dy = o.vx = o.vy = o.cordX = o.cordY = 0;
+}
+function resetOffsets() {
+  offsets.forEach(resetOffset);
+  dirty = true;
+}
+stage.addEventListener('pointerdown', onGrab);
+stage.addEventListener('pointermove', onPull);
+for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) stage.addEventListener(name, releaseGrab);
+window.addEventListener('blur', () => releaseGrab());
+const stiffness = 540,
+  damping = 15;
+function stepSprings(dt) {
+  const steps = Math.max(1, Math.ceil(dt * 240)),
+    h = dt / steps,
+    follow = 1 - Math.exp(-dt * 21);
+  for (const [index, o] of offsets.entries()) {
+    const held = grab?.index === index;
+    if (!held && !o.dx && !o.dy && !o.vx && !o.vy && !o.cordX && !o.cordY) continue;
+    dirty = true;
+    // The cord trails the hand slightly, while its attachment stays pinned.
+    o.cordX += (o.dx - o.cordX) * follow;
+    o.cordY += (o.dy - o.cordY) * follow;
+    if (held) continue;
+    for (let n = 0; n < steps; n++) {
+      o.vx -= h * (stiffness * o.dx + damping * o.vx);
+      o.vy -= h * (stiffness * o.dy + damping * o.vy);
+      // Tame the first overshoot on a pull across the entire card.
+      limitSpeed(o, 1900);
+      o.dx += o.vx * h;
+      o.dy += o.vy * h;
+    }
+    if (Math.hypot(o.dx, o.dy) < 0.14 && Math.hypot(o.vx, o.vy) < 3) resetOffset(o);
+  }
+}
+// The pull acts at the original attachment point on the line. It fades
+// smoothly to zero before the next face, leaving the other heads in place.
+function bend([x, y]) {
+  let px = x,
+    py = y;
+  for (let i = 0; i < offsets.length; i++) {
+    const o = offsets[i];
+    if (!o.dx && !o.dy) continue;
+    const [cx, cy] = anchors[i],
+      dist = Math.hypot(x - cx, y - cy);
+    if (dist >= 114) continue;
+    const z = Math.max(0, (dist - 17) / 97),
+      w = (1 - z) * (1 - z) * (1 + 2 * z);
+    const lag = moving ? 0.75 * w * (1 - w) : 0;
+    px += w * o.dx + lag * (o.cordX - o.dx);
+    py += w * o.dy + lag * (o.cordY - o.dy);
+  }
+  return [px, py];
+}
+const pt = (x, y) => `${x.toFixed(2)} ${y.toFixed(2)}`;
+const poly = (pts) => 'M' + pts.map((v) => pt(...v)).join('L');
+let lightPositions = [];
+function renderLines() {
+  const raw = wires[0].map((_, j) => [0, 1].map((k) => weights.reduce((v, w, m) => v + w * wires[m][j][k], 0)));
+  const pts = raw.map(bend),
+    d = poly(pts) + 'Z',
+    t = weights[0];
+  outline.setAttribute('d', d);
+  tracer.setAttribute('d', d);
+  const ties = garlands
+    .map((_, row) => poly(Array.from({ length: 33 }, (_, k) => bend(rowPoint(raw, row, k / 32, t)))))
+    .join('');
+  branches.setAttribute('d', ties);
+  branches.setAttribute('opacity', t * t);
+  const base = pts[120];
+  const local = (x, y) => pt(base[0] + x * t, base[1] + y * t);
+  trunk.setAttribute(
+    'd',
+    `M${local(-28, 0)}L${local(-31, 53)}Q${local(0, 59)} ${local(31, 53)}L${local(28, 0)}M${local(-133, 61)}Q${local(0, 73)} ${local(133, 61)}`
+  );
+  trunk.setAttribute('opacity', t);
+  lightPositions = lampSlots.map((k, i) => {
+    bulbs[i].setAttribute('transform', `translate(${pt(...pts[k])})`);
+    return pts[k];
+  });
+  deco.forEach((g, k) => {
+    const value = weights[k];
+    g.setAttribute('opacity', value * value);
+    g.setAttribute('transform', `translate(310 310) scale(${0.68 + 0.32 * value}) translate(-310 -310)`);
+  });
+  dirty = false;
+}
+function paint() {
+  if (free) {
+    paintFree();
+    return;
+  }
+  anchors = poses();
+  if (reunion)
+    anchors = anchors.map(([x, y, r], i) => {
+      const b = reunion.bodies[i],
+        t = reunion.t;
+      return [mix(b.x, x, t), mix(b.y, y, t), mix(b.angle, r, t)];
+    });
+  // Recompute the pull against the moving track, even with a still pointer.
+  if (grab) {
+    const [ax, ay] = anchors[grab.index],
+      o = offsets[grab.index];
+    o.dx = grab.x - ax;
+    o.dy = grab.y - ay;
+    dirty = true;
+  }
+  if (dirty) renderLines();
+  const verts = anchors.map(([x, y, r], i) => [x + offsets[i].dx, y + offsets[i].dy, r]),
+    stretch = 1 - weights.reduce((v, a) => v + a * a, 0);
+  const maxScale = 1.15 + 0.05 * weights[2] - 0.45 * stretch;
+  for (const [i, el] of heads.entries()) {
+    const [x, y, r] = verts[i];
+    let scale = maxScale;
+    for (let j = 0; j < 10; j++)
+      if (i !== j) {
+        const [a, b] = anchors[j];
+        scale = Math.min(
+          scale,
+          Math.hypot((anchors[i][0] - a) / 98, (anchors[i][1] - b) / (i === 0 || j === 0 ? 101 : 82))
+        );
+      }
+    if (reunion) scale = mix(reunion.bodies[i].scale, Math.max(0.5, scale), reunion.t);
+    const o = offsets[i],
+      tension = Math.tanh(Math.hypot(o.dx, o.dy) / 70);
+    const tilt = moving ? 8 * Math.tanh(o.dx / 95) + tension * 3 * Math.sin(clock * 6 + i) : 0;
+    setPose(el, x, y, r + tilt, scale);
+  }
+  for (const [i, el] of bulbs.entries()) {
+    const [x, y] = lightPositions[i];
+    const dist = Math.min(...verts.map(([a, b]) => (x - a) ** 2 + (y - b) ** 2));
+    const opacity = clamp((Math.sqrt(dist) - 44) / 12, 0, 1).toFixed(3);
+    if (el.getAttribute('opacity') !== opacity) el.setAttribute('opacity', opacity);
+  }
+}
+function animate(now) {
+  const dt = previous ? clamp((now - previous) / 1000, 0, 0.05) : 0;
+  previous = now;
+  snowfall(now);
+  clock += dt;
+  if (free) stepFree(dt);
+  else stepSprings(dt);
+  if (raf) {
+    const t = clamp((now - start) / 860, 0, 1),
+      u = t * t * t * (10 + t * (-15 + 6 * t));
+    for (let i = 0; i < 4; i++) weights[i] = mix(from[i], +(i === selected), u);
+    if (selected === 0) phase = mix(entry, slot, u);
+    if (reunion) reunion.t = u;
+    dirty = true;
+    if (t === 1) {
+      raf = 0;
+      reunion = null;
+    }
+  }
+  if (!free && selected !== 0) phase = (phase + (dt * (1 - weights[0])) / 8) % 10;
+  paint();
+  loopFrame = requestAnimationFrame(animate);
+}
+function syncDance() {
+  cancelAnimationFrame(loopFrame);
+  previous = lastTime = 0;
+  releaseGrab();
+  resetOffsets();
+  if (!moving) {
+    weights.forEach((_, i) => (weights[i] = +(i === selected)));
+    slot = phase = raf = 0;
+    clock = 0;
+    reunion = null;
+  }
+  paint();
+  if (moving && !document.hidden) {
+    sizeSnow();
+    loopFrame = requestAnimationFrame(animate);
+  }
+}
+function selectMode(i) {
+  releaseGrab();
+  if (!free && i === selected) return enterFree();
+  if (free) leaveFree();
+  else if (reunion) reunion.bodies = heads.map(readPose);
+  if (i === 0 && !weights[0]) slot = Math.round(phase);
+  selected = i;
+  from = weights.slice();
+  entry = phase;
+  start = performance.now();
+  raf = 1;
+  if (!moving) syncDance();
+
+  const msg = $('#message');
+  msg.textContent = designs[i][1];
+  stage.setAttribute('aria-label', '奶蛙' + designs[i][0]);
+  if (moving && msg.animate) {
+    msg.getAnimations().forEach((a) => a.cancel());
+    msg.animate(
+      [
+        { opacity: 0.1, transform: 'translateY(6px)' },
+        { opacity: 1, transform: 'translateY(0)' }
+      ],
+      { duration: 460, easing: 'ease-out' }
+    );
+  }
+  [...$('.switch').children].forEach((el, k) => el.setAttribute('aria-pressed', String(i === k)));
+}
+designs.forEach(([name, , path], i) => {
+  const b = document.createElement('button');
+  b.title = name;
+  b.setAttribute('aria-label', name);
+  b.setAttribute('aria-pressed', String(i === 0));
+  b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="${path}"/></svg>`;
+  b.onclick = () => selectMode(i);
+  $('.switch').append(b);
+});
+$('.switch').onkeydown = (e) => {
+  if (['ArrowRight', 'ArrowLeft'].includes(e.key)) {
+    e.preventDefault();
+    const i = (selected + (e.key === 'ArrowRight' ? 1 : 3)) % 4;
+    selectMode(i);
+    $('.switch').children[i].focus();
+  }
+};
+function updateMotion() {
+  moving = !motionPreference.matches;
+  document.body.classList.toggle('animated', moving);
+  snowCanvas.hidden = !moving;
+  syncDance();
+}
+$('#message').textContent = designs[0][1];
+updateMotion();
+drawSky();
+addEventListener('resize', () => {
+  drawSky();
+  if (moving) sizeSnow();
+});
+document.addEventListener('visibilitychange', syncDance);
+motionPreference.onchange = updateMotion;
+function note(f, len, v) {
+  if (!ctx || !f) return;
+  let osc = ctx.createOscillator(),
+    gain = ctx.createGain(),
+    t = ctx.currentTime;
+  osc.frequency.value = f;
+  osc.type = 'sine';
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(v, t + 0.014);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + len);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(t);
+  osc.stop(t + len + 0.01);
+}
+const tune = '3330333035102000444443333223250033303330351020004444433355421000',
+  pitch = [0, 523.25, 587.33, 659.25, 698.46, 783.99];
+function beat() {
+  let f = pitch[+tune[seq]];
+  note(f, 0.8, 0.066);
+  note(f * 2, 0.32, 0.012);
+  if (seq % 4 === 0)
+    note(
+      [261.6, 196, 261.6, 196, 174.6, 261.6, 196, 196, 261.6, 196, 261.6, 196, 174.6, 261.6, 196, 261.6][seq / 4],
+      1,
+      0.048
+    );
+  seq = (seq + 1) % tune.length;
+}
+const musicButton = $('#music');
+let ctx,
+  loop,
+  seq = 0,
+  soundOn = true;
+
+// 浏览器允许播放后才开始计拍，避免等待首次触摸时堆积音符。
+function syncMusic() {
+  if (!soundOn || ctx.state !== 'running') {
+    clearInterval(loop);
+    loop = null;
+    if (ctx.state === 'running') ctx.suspend().catch(() => {});
+  } else if (!loop) {
+    beat();
+    loop = setInterval(beat, 275);
+  }
+}
+function resumeMusic(event) {
+  if (!soundOn || (event && (ctx.state === 'running' || musicButton.contains(event.target)))) return;
+  ctx.resume().catch(() => {});
+}
+function showMusicState(label) {
+  musicButton.setAttribute('aria-pressed', String(!soundOn));
+  musicButton.setAttribute('aria-label', label);
+  musicButton.title = label;
+}
+try {
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  ctx.onstatechange = syncMusic;
+  musicButton.onclick = () => {
+    soundOn = !soundOn;
+    showMusicState(soundOn ? '静音' : '取消静音');
+    if (soundOn) resumeMusic();
+    else syncMusic();
+  };
+  for (const event of ['pointerdown', 'pointerup', 'keydown', 'click']) {
+    document.addEventListener(event, resumeMusic, true);
+  }
+  if (ctx.state === 'running') syncMusic();
+  else resumeMusic();
+} catch {
+  soundOn = false;
+  musicButton.disabled = true;
+  showMusicState('此浏览器暂时无法播放音乐');
+}
+</script>
+<!--
+Copyright 2018 The ZCOOL KuaiLe Project Authors (https://github.com/googlefonts/zcool-kuaile)
+Copyright 2010 The Great Vibes Pro Project Authors (https://github.com/googlefonts/great-vibes)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
+</body></html>
